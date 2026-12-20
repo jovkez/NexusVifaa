@@ -81,3 +81,10 @@ footer p{margin:12px 0 0;max-width:26em}
 
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav .lk:not(.on){display:none}footer .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .w>div:first-child{grid-column:1/-1}}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.bhero{padding:40px 0 44px}section{padding:48px 0}.brand{font-size:24px}.prose{font-size:17px}}
+
+.card{overflow:hidden}
+.card .pic{display:block;margin:-24px -24px 4px;overflow:hidden}
+.card .pic img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .4s}
+.card:hover .pic img{transform:scale(1.04)}
+.cover{margin:-30px auto 0;position:relative;z-index:1;border-radius:26px;overflow:hidden;box-shadow:0 24px 50px -28px #211a5e}
+.cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
