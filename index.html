@@ -94,10 +94,9 @@ h2{font-size:clamp(32px,4.2vw,46px)}
 .mat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .mt{background:var(--card);border:2px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
 .mt:hover{transform:translateY(-4px);border-color:var(--pul);box-shadow:0 20px 40px -22px #211a5e77}
-.mt .pic{background:linear-gradient(160deg,#ece8ff,#d9f3ee);display:grid;place-items:center;aspect-ratio:16/9}
-.mt .pic svg{width:62%;height:auto}
-.mt:nth-child(3n+2) .pic{background:linear-gradient(160deg,#fff5d6,#ece8ff)}
-.mt:nth-child(3n) .pic{background:linear-gradient(160deg,#d9f3ee,#fff5d6)}
+.mt .pic{overflow:hidden;background:var(--line)}
+.mt .pic img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .4s}
+.mt:hover .pic img{transform:scale(1.04)}
 .mt .tx{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .mt h3{font-size:23px}
 .mt p{margin:0;color:var(--soft);flex:1}
@@ -301,12 +300,12 @@ const S=[
  ['search','Ugavi kwa sampuli','Supply by sample','Tupe sampuli, tunaleta kinachofanana.','Give us a sample, we bring a match.','sampuli','Bearing ya zamani na mpya inayofanana nayo','An old bearing next to a matching new one']
 ];
 const B=[
- ['Matofali','Building blocks','Matofali ya saruji (blocks) imara ya ukubwa tofauti kwa kuta na misingi.','Strong cement blocks in different sizes for walls and foundations.','<rect x="10" y="40" width="48" height="22" rx="2" fill="#b9b3a6"/><rect x="62" y="40" width="48" height="22" rx="2" fill="#c9c3b6"/><rect x="34" y="16" width="48" height="22" rx="2" fill="#d6d0c4"/><rect x="10" y="64" width="100" height="4" fill="#8f897d"/><rect x="18" y="45" width="12" height="12" fill="#9c968a"/><rect x="38" y="45" width="12" height="12" fill="#9c968a"/><rect x="70" y="45" width="12" height="12" fill="#aca699"/><rect x="90" y="45" width="12" height="12" fill="#aca699"/><rect x="42" y="21" width="12" height="12" fill="#bdb7ab"/><rect x="62" y="21" width="12" height="12" fill="#bdb7ab"/>'],
- ['Kokoto','Aggregates','Kokoto za ukubwa tofauti kwa zege, misingi na barabara.','Aggregates in different sizes for concrete, foundations and roads.','<path d="M8 72 C30 30 90 30 112 72Z" fill="#8a8f98"/>'+Array.from({length:26},(_,i)=>`<ellipse cx="${30+(i*37)%62}" cy="${52+(i*13)%18}" rx="${4+i%3}" ry="${3+i%2}" fill="${['#6d727b','#a4a9b1','#5d6169','#b9bdc4'][i%4]}"/>`).join('')],
- ['Mchanga','Sand','Mchanga safi wa kujengea na wa kupigia plasta, kwa tani au kwa lori.','Clean building and plastering sand, by the tonne or by the truck.','<path d="M6 72 C26 24 94 24 114 72Z" fill="#e3b46a"/><path d="M30 50 C45 40 60 38 78 44" stroke="#f3cf8e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M6 72 H114" stroke="#b98a43" stroke-width="3"/><path d="M84 30 l14-14 M92 34 l10-10" stroke="#6b4b2a" stroke-width="4" stroke-linecap="round"/><path d="M76 32 l10 10 l8-8 l-10-10z" fill="#9aa1ab"/>'],
- ['Saruji','Cement','Saruji ya mifuko ya kilo 50, kwa kazi za zege, matofali na plasta.','50 kg bags of cement for concrete, blockwork and plaster.','<path d="M28 18 H92 L98 70 H22Z" fill="#ece6d8" stroke="#8f897d" stroke-width="2.5"/><path d="M28 18 L34 12 H86 L92 18" fill="#d9d2c2" stroke="#8f897d" stroke-width="2.5"/><rect x="38" y="32" width="44" height="22" rx="3" fill="#4b3fa8"/><rect x="44" y="38" width="32" height="4" rx="2" fill="#f6c945"/><rect x="44" y="45" width="20" height="3" rx="1.5" fill="#fff"/>'],
- ['Nondo','Rebars','Nondo za chuma za vipimo tofauti na waya wa kufungia, kwa nguzo na slabu.','Steel rebars in different sizes and binding wire for columns and slabs.','<g stroke-linecap="round">'+[22,34,46,58,70].map((y,i)=>`<path d="M10 ${y} L110 ${y-12}" stroke="#5a5f68" stroke-width="7"/><path d="M10 ${y} L110 ${y-12}" stroke="#8a919c" stroke-width="7" stroke-dasharray="2 5"/>`).join('')+'</g><path d="M50 14 C46 30 54 50 48 74" stroke="#c9a14a" stroke-width="2.5" fill="none"/>'],
- ['Rangi za nyumba','House paints','Rangi za ndani na nje ya nyumba, kwa rangi unazopenda.','Interior and exterior house paints in the colours you like.','<path d="M30 26 H82 V70 a4 4 0 0 1-4 4 H34 a4 4 0 0 1-4-4Z" fill="#17b199"/><ellipse cx="56" cy="26" rx="26" ry="6" fill="#0f8f7b"/><ellipse cx="56" cy="26" rx="21" ry="4" fill="#f6c945"/><path d="M30 26 C30 6 82 6 82 26" stroke="#5a5f68" stroke-width="3" fill="none"/><rect x="38" y="40" width="36" height="16" rx="3" fill="#fff"/><rect x="88" y="34" width="10" height="26" rx="3" fill="#4b3fa8"/><rect x="86" y="58" width="14" height="14" rx="2" fill="#f6c945"/>']
+ ['Matofali','Building blocks','Matofali ya saruji (blocks) imara ya ukubwa tofauti kwa kuta na misingi.','Strong cement blocks in different sizes for walls and foundations.','matofali','Matofali ya saruji yaliyopangwa kwa safu','Rows of hollow cement blocks'],
+ ['Kokoto','Aggregates','Kokoto za ukubwa tofauti kwa zege, misingi na barabara.','Aggregates in different sizes for concrete, foundations and roads.','kokoto','Kokoto za kijivu kwa karibu','Close-up of grey crushed stone aggregate'],
+ ['Mchanga','Sand','Mchanga safi wa kujengea na wa kupigia plasta, kwa tani au kwa lori.','Clean building and plastering sand, by the tonne or by the truck.','mchanga','Rundo la mchanga wa kujengea','A heap of building sand'],
+ ['Saruji','Cement','Saruji ya mifuko ya kilo 50, kwa kazi za zege, matofali na plasta.','50 kg bags of cement for concrete, blockwork and plaster.','saruji','Mifuko ya saruji iliyopangwa kwenye pallet','Bags of cement stacked on a pallet'],
+ ['Nondo','Rebars','Nondo za chuma za vipimo tofauti na waya wa kufungia, kwa nguzo na slabu.','Steel rebars in different sizes and binding wire for columns and slabs.','nondo','Nondo za chuma zilizokunjwa','Coiled steel rebars'],
+ ['Rangi za nyumba','House paints','Rangi za ndani na nje ya nyumba, kwa rangi unazopenda.','Interior and exterior house paints in the colours you like.','rangi','Ndoo ya rangi na roller ya kupakia','A bucket of paint with a roller'],
 ];
 const V=[
  ['shield','Kazi salama','Safe work','Kazi makini na salama.','Careful and safe work.'],
@@ -326,7 +325,7 @@ const k=()=>L==='sw'?0:1;
 function render(){
  const j=k();
  $('svcs').innerHTML=S.map((s,i)=>`<article class="svc"><div class="ph"><img src="img/${s[5]}.jpg" width="1000" height="667" loading="lazy" alt="${s[6+j]}"></div>${ico(s[0],C[i%3])}<h3>${s[1+j]}</h3><p>${s[3+j]}</p><button type="button" class="ask" data-i="${i}">${j?'Ask about this':'Uliza kuhusu hii'} →</button></article>`).join('');
- $('mats').innerHTML=B.map((b,i)=>`<article class="mt"><div class="pic"><svg viewBox="0 0 120 84" aria-hidden="true">${b[4]}</svg></div><div class="tx"><h3>${b[j]}</h3><p>${b[2+j]}</p><button type="button" class="ask" data-b="${i}">${j?'Ask for a price':'Uliza bei'} →</button></div></article>`).join('');
+ $('mats').innerHTML=B.map((b,i)=>`<article class="mt"><div class="pic"><img src="img/${b[4]}.jpg" width="1000" height="667" loading="lazy" alt="${b[5+j]}"></div><div class="tx"><h3>${b[j]}</h3><p>${b[2+j]}</p><button type="button" class="ask" data-b="${i}">${j?'Ask for a price':'Uliza bei'} →</button></div></article>`).join('');
  $('vals').innerHTML=V.map((v,i)=>`<div class="val">${ico(v[0],C[i])}<div><h3>${v[1+j]}</h3><p>${v[3+j]}</p></div></div>`).join('');
  $('steps').innerHTML=P.map(p=>`<li>${ico(p[0],'')}<h3>${p[1+j]}</h3><p>${p[3+j]}</p></li>`).join('');
  const cur=$('sv').selectedIndex;
