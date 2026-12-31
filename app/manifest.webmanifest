@@ -1,0 +1,26 @@
+{
+  "name": "NexusVifaa",
+  "short_name": "NexusVifaa",
+  "description": "Omba vifaa vya usalama, vipuri vya pampu, vifaa vya ujenzi na matengenezo madogo kutoka NexusVifaa, Moshi.",
+  "lang": "sw",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#211a5e",
+  "theme_color": "#211a5e",
+  "categories": ["business", "shopping"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "icons/screen-home.png", "sizes": "824x1830", "type": "image/png", "form_factor": "narrow", "label": "Mwanzo" },
+    { "src": "icons/screen-items.png", "sizes": "824x1830", "type": "image/png", "form_factor": "narrow", "label": "Vifaa" }
+  ],
+  "shortcuts": [
+    { "name": "Vifaa", "url": "./#/vifaa", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ombi langu", "url": "./#/ombi", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
