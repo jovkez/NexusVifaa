@@ -14,10 +14,10 @@ const PCS = ['vipande', 'pieces'];
 const ITEMS = [
   ['viatu', 'usalama', 'viatu', ['Viatu vya usalama', 'Safety boots'], ['Safety boots imara kwa wafanyakazi.', 'Sturdy safety boots for workers.'], ['jozi', 'pairs'], ['Mfano: saizi 42 jozi 3, saizi 44 jozi 2', 'Example: 3 pairs size 42, 2 pairs size 44']],
   ['vesti', 'usalama', 'vesti', ['Vesti za reflector', 'Reflector vests'], ['Vesti zinazoonekana mchana na usiku.', 'Vests that are seen by day and night.'], PCS, ['Mfano: saizi L, rangi ya machungwa', 'Example: size L, orange']],
-  ['tepu', 'usalama', 'vesti', ['Tepu za reflector', 'Reflective tape'], ['Tepu za kuakisi mwanga kwa nguo, magari na maeneo ya kazi.', 'Light-reflecting tape for clothing, vehicles and worksites.'], ['roli', 'rolls'], ['Mfano: upana na rangi', 'Example: width and colour']],
-  ['alama', 'usalama', 'vesti', ['Alama za usalama', 'Safety signs'], ['Alama za tahadhari na maelekezo kwa eneo la kazi.', 'Warning and instruction signs for the worksite.'], PCS, ['Mfano: maandishi ya alama na ukubwa', 'Example: sign wording and size']],
-  ['seals', 'pampu', 'pampu', ['Seals za pampu', 'Pump seals'], ['Seals za kuzuia kuvuja kwa pampu.', 'Seals that stop pumps from leaking.'], PCS, ['Mfano: aina ya pampu, namba au vipimo', 'Example: pump model, part number or size']],
-  ['gaskets', 'pampu', 'pampu', ['Gaskets', 'Gaskets'], ['Gaskets za pampu na viunganishi vya mabomba.', 'Gaskets for pumps and pipe joints.'], PCS, ['Mfano: vipimo au aina ya pampu', 'Example: size or pump model']],
+  ['tepu', 'usalama', 'tepu', ['Tepu za reflector', 'Reflective tape'], ['Tepu za kuakisi mwanga kwa nguo, magari na maeneo ya kazi.', 'Light-reflecting tape for clothing, vehicles and worksites.'], ['roli', 'rolls'], ['Mfano: upana na rangi', 'Example: width and colour']],
+  ['alama', 'usalama', 'alama', ['Alama za usalama', 'Safety signs'], ['Alama za tahadhari na maelekezo kwa eneo la kazi.', 'Warning and instruction signs for the worksite.'], PCS, ['Mfano: maandishi ya alama na ukubwa', 'Example: sign wording and size']],
+  ['seals', 'pampu', 'seals', ['Seals za pampu', 'Pump seals'], ['Seals za kuzuia kuvuja kwa pampu.', 'Seals that stop pumps from leaking.'], PCS, ['Mfano: aina ya pampu, namba au vipimo', 'Example: pump model, part number or size']],
+  ['gaskets', 'pampu', 'gaskets', ['Gaskets', 'Gaskets'], ['Gaskets za pampu na viunganishi vya mabomba.', 'Gaskets for pumps and pipe joints.'], PCS, ['Mfano: vipimo au aina ya pampu', 'Example: size or pump model']],
   ['bearings', 'pampu', 'sampuli', ['Bearings', 'Bearings'], ['Bearings za pampu, kwa namba au kwa sampuli.', 'Pump bearings, by number or by sample.'], PCS, ['Mfano: namba iliyoandikwa kwenye bearing', 'Example: the number printed on the bearing']],
   ['vipuri', 'pampu', 'pampu', ['Kipuri kingine cha pampu', 'Another pump part'], ['Tuambie unachohitaji nasi tutakitafuta.', 'Tell us what you need and we will look for it.'], PCS, ['Mfano: jina la kipuri na aina ya pampu', 'Example: part name and pump model']],
   ['matofali', 'ujenzi', 'matofali', ['Matofali', 'Building blocks'], ['Matofali ya saruji ya ukubwa tofauti kwa kuta na misingi.', 'Cement blocks in different sizes for walls and foundations.'], PCS, ['Mfano: ukubwa wa inchi 6', 'Example: 6 inch size']],
@@ -147,7 +147,8 @@ const views = {
       ${contactRow('tel:+' + PHONE, 'phone', '+255 763 759 925', t('Piga simu', 'Call us'))}
       ${contactRow(esc(wa(t('Habari NexusVifaa,', 'Hello NexusVifaa,'))), 'chat', 'WhatsApp', t('Tuma ujumbe', 'Send a message'), 1)}
       ${contactRow('mailto:' + EMAIL, 'mail', EMAIL, t('Barua pepe', 'Email'))}
-      ${contactRow('', 'pin', 'S.L.P 110, Moshi', t('Anwani ya posta', 'Postal address'))}</ul>
+      ${contactRow('https://maps.app.goo.gl/MUtCs55rJqGs3dgx8', 'pin', t('Fungua ramani', 'Open the map'), 'F88G+XR3, 0093. S.L.P 110, Moshi', 1)}</ul>
+    <section class="panel"><h2>${t('Saa za kazi', 'Opening hours')}</h2><p data-hours="long"></p><p class="soft">${t('Jumatatu hadi Ijumaa', 'Monday to Friday')}: 8:00 - 17:00<br>${t('Jumamosi', 'Saturday')}: 8:00 - 14:00<br>${t('Jumapili na sikukuu', 'Sundays and holidays')}: ${t('Imefungwa', 'Closed')}</p></section>
     <ul class="rows">
       ${contactRow('../blog/', 'book', t('Blogu', 'Blog'), t('Ushauri wa vifaa na usalama', 'Equipment and safety advice'), 1)}
       ${contactRow('../', 'web', t('Tovuti', 'Website'), t('Fahamu zaidi kuhusu NexusVifaa', 'Learn more about NexusVifaa'), 1)}</ul>
@@ -189,6 +190,7 @@ function render() {
   const [name, arg] = route();
   document.documentElement.lang = lang;
   $('#main').innerHTML = views[name](arg);
+  NVHours.show(lang);
   const chip = $('[data-chip][aria-pressed=true]');
   if (chip) chip.parentElement.scrollLeft = chip.offsetLeft - 16;
   $('#back').hidden = !['item', 'sample', 'install'].includes(name);

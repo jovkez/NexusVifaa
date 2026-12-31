@@ -109,3 +109,5 @@ ol.st{margin:0;padding-left:1.3em;display:grid;gap:8px}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(min-width:620px){.cats{grid-template-columns:repeat(4,1fr)}.hero{border-radius:0 0 24px 24px;padding-inline:28px}.big{border-radius:0 0 24px 24px;overflow:hidden}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.notice{background:var(--ye);color:#211a5e;font-weight:800;text-align:center;padding:10px 16px}

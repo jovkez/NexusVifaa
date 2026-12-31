@@ -8,6 +8,7 @@
     document.documentElement.lang=L;
     $('l-sw').setAttribute('aria-pressed',L==='sw');
     $('l-en').setAttribute('aria-pressed',L==='en');
+    if(window.NVHours)NVHours.show(L);
     try{localStorage.setItem('nv-lang',L)}catch(e){}
   }
   $('l-sw').addEventListener('click',function(){L='sw';render()});

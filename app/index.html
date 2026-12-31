@@ -6,6 +6,7 @@
 <title>NexusVifaa App</title>
 <meta name="description" content="App ya NexusVifaa: chagua vifaa, tengeneza orodha na uombe bei kwa WhatsApp.">
 <meta name="theme-color" content="#211a5e">
+<link rel="canonical" href="https://nexusvifaa.netlify.app/app/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
@@ -24,10 +25,12 @@
     <span>Nexus<b>Vifaa</b></span></a>
   <div class="lang" role="group" aria-label="Lugha / Language"><button type="button" data-lang="sw">SW</button><button type="button" data-lang="en">EN</button></div>
 </div></header>
+<div class="notice" data-hours="notice" role="status" hidden></div>
 <main id="main" tabindex="-1"></main>
 <nav class="tabs" id="tabs" aria-label="Menyu"></nav>
 <div id="toast" role="status"></div>
 <noscript><p style="padding:24px">Washa JavaScript kutumia app hii, au piga simu <a href="tel:+255763759925">+255 763 759 925</a>.</p></noscript>
+<script src="hours.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
