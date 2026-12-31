@@ -10,14 +10,23 @@ const MONTHS = [['Januari', 'January'], ['Februari', 'February'], ['Machi', 'Mar
 // Same date every year, as month-day. Add a line here to close on another day.
 const FIXED = {
   '1-1': ['Mwaka Mpya', "New Year's Day"],
+  '1-12': ['Mapinduzi ya Zanzibar', 'Zanzibar Revolution Day'],
+  '4-7': ['Siku ya Karume', 'Karume Day'],
+  '4-26': ['Siku ya Muungano', 'Union Day'],
   '5-1': ['Siku ya Wafanyakazi', 'Labour Day'],
+  '7-7': ['Saba Saba', 'Saba Saba Day'],
+  '8-8': ['Nane Nane', 'Nane Nane Day'],
+  '10-14': ['Siku ya Nyerere', 'Nyerere Day'],
+  '12-9': ['Siku ya Uhuru', 'Independence Day'],
   '12-25': ['Krismasi', 'Christmas Day'],
   '12-26': ['Siku ya Boxing', 'Boxing Day'],
 };
 // Days counted from Easter Sunday.
 const EASTER = { '-2': ['Ijumaa Kuu', 'Good Friday'], 0: ['Pasaka', 'Easter Sunday'], 1: ['Jumatatu ya Pasaka', 'Easter Monday'] };
 // Islamic calendar, as month-day. The real day follows the moon and can move by a day.
-const ISLAMIC = { '10-1': ['Eid el-Fitr', 'Eid al-Fitr'], '10-2': ['Eid el-Fitr', 'Eid al-Fitr'], '12-10': ['Eid el-Adha', 'Eid al-Adha'] };
+const ISLAMIC = { '3-12': ['Maulid', 'Maulid Day'], '10-1': ['Eid el-Fitr', 'Eid al-Fitr'], '10-2': ['Eid el-Fitr', 'Eid al-Fitr'], '12-10': ['Eid el-Adha', 'Eid al-Adha'] };
+// Corrections for one year, as year-month-day, when the announced date differs from the computed one. null = a normal working day.
+const EXACT = { '2027-8-14': null, '2027-8-15': ['Maulid', 'Maulid Day'] };
 
 // A "day" below is midnight UTC of the Moshi calendar date.
 const today = now => Math.floor((now + EAT) / DAY) * DAY;
@@ -34,6 +43,8 @@ try {
 } catch {}
 function holiday(day) {
   const d = new Date(day);
+  const key = `${d.getUTCFullYear()}-${d.getUTCMonth() + 1}-${d.getUTCDate()}`;
+  if (key in EXACT) return EXACT[key];
   const hit = FIXED[`${d.getUTCMonth() + 1}-${d.getUTCDate()}`] || EASTER[Math.round((day - easter(d.getUTCFullYear())) / DAY)];
   if (hit || !islamic) return hit || null;
   const p = {};

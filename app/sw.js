@@ -1,5 +1,5 @@
 // Change VERSION whenever any app file changes, so installed apps pick up the update.
-const VERSION = 'nv-app-2';
+const VERSION = 'nv-app-3';
 const SHELL = ['./', 'app.css', 'app.js', 'hours.js', 'manifest.webmanifest', 'fonts/baloo.woff2', 'fonts/nunito.woff2', 'icons/icon-192.png',
   ...['hero', 'viatu', 'vesti', 'tepu', 'alama', 'seals', 'gaskets', 'pampu', 'matofali', 'kokoto', 'mchanga', 'saruji', 'nondo', 'rangi', 'mifereji', 'matengenezo', 'sampuli'].map(n => `img/${n}.jpg`)];
 

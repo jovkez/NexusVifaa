@@ -4,7 +4,7 @@ Static website for NexusVifaa (Moshi): minor industrial maintenance, safety equi
 
 The public address is https://nexusvifaa.netlify.app (deployed by hand). `index.html` is the home page, `katalogi/` the catalogue and `blog/` the articles. `site.css` and `site.js` are shared by the home page and the catalogue.
 
-`app/hours.js` holds the opening hours and closed days for every page. Add a holiday to the `FIXED` list there.
+`app/hours.js` holds the opening hours and closed days for every page. Add a holiday to the `FIXED` list there, or correct a moon-dated one in `EXACT`.
 
 ## App
 
